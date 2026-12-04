@@ -8,7 +8,7 @@ description: How Kotoba Snap handles your information.
 <p class="langswitch"><a href="/privacy/">简体中文</a></p>
 
 **Effective date: 2026-07-28**
-**Last updated: 2026-08-19**
+**Last updated: 2026-12-04**
 
 Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph or pick an image, the app recognizes the Japanese text in it, and helps you turn unfamiliar words into flashcards with a review schedule.
 
@@ -23,9 +23,9 @@ We (the developers of this app) **operate no server**, and therefore **never rec
 - The flashcards, notes, and review history you create
 - Your name, email address, phone number, location, or any account information
 
-The app's own code never transmits any of it anywhere.
+**Unless you have turned AI Translation on yourself**, the app's own code never transmits any of it anywhere. Once it is on, each time you tap to translate, the recognized text goes to **the provider you chose** — not through us, and not visible to us (section 3.3).
 
-That is not the same as "nothing ever leaves your device". Two paths do: **your phone's own operating-system backup** (section 2) and **diagnostic data sent by the Google ML Kit SDK this app integrates** (section 4). Please read both.
+That is not the same as "nothing ever leaves your device". The paths that do are: **your phone's own operating-system backup** (section 2), **diagnostic data sent by the Google ML Kit SDK this app integrates** (section 4), **AI Translation if you turn it on** (section 3.3), and **the request a site receives when you open a web page inside the app** (section 3.4). Please read all of them.
 
 ## 2. Where your data lives
 
@@ -86,7 +86,7 @@ On Android that download is performed by Google's ML Kit; on iOS it is performed
 
 ### 3.2 What needs the network, and what does not
 
-In one sentence: **by default, apart from downloading a language pack the first time you use Reference Translation, nothing in this app needs a network connection.** If you turn on AI Translation and enter your own API key, that feature does use the network — it is off by default. See the table below and section 3.3.
+In one sentence: **by default, apart from downloading a language pack the first time you use Reference Translation, nothing in this app needs a network connection.** There are two exceptions, and you start both: turning on AI Translation and entering your own API key (off by default, section 3.3), and opening a web page inside the app (section 3.4).
 
 | Feature | Needs network? |
 |---|---|
@@ -101,8 +101,9 @@ In one sentence: **by default, apart from downloading a language pack the first 
 | **Reference translation** — first use | **Yes**: downloads a language pack, once |
 | **Reference translation** — after the pack is downloaded | **No** |
 | **AI translation** (off by default; you must turn it on and add your own key) | **Yes**: each translation sends the recognized text to the provider you chose |
+| **Opening a web page inside the app** (only when you type an address) | **Yes**: it requests the page from the site you asked for, like any browser |
 
-In other words: **once the pack has been downloaded, the app's features work in airplane mode — as long as you have not turned AI Translation on.** (The privacy-policy link under Settings → About opens a web page in your browser, which naturally needs the network; it does not handle any of your data.)
+In other words: **once the pack has been downloaded, and as long as you do not turn AI Translation on or open a web page, taking photos, recognition, dictionary lookup, review, furigana and card editing all work in airplane mode.** (The privacy-policy link under Settings → About opens a web page in your browser, which naturally needs the network; it does not handle any of your data.)
 
 ### 3.3 AI translation (optional, off by default)
 
@@ -128,6 +129,19 @@ The app shows an explanation and asks for your agreement before the first time i
 We make no representations about how these providers handle your data — that is a relationship between you and them. The table reflects each provider's published terms as of 2026-08-08; where it differs from a provider's current terms, theirs govern.
 
 One more thing needs stating separately because it is not tied to any feature: the Google ML Kit SDK integrated in this app automatically sends limited diagnostic data (see section 4). It is not triggered by any particular feature, and it does **not** include your images or text.
+
+### 3.4 Opening a web page inside the app
+
+The camera tab has an "open a web page" entry: you type an address, the app opens that page inside itself, and adds furigana to the Japanese on it.
+
+- **This is real browsing.** The site you open receives your request exactly as it would from any browser — including your IP address, and whatever cookies it sets. That is not something this app adds; it is what opening a web page is.
+- **Nothing reaches us.** We have no server. The addresses you visit are not sent to us, and not to anyone other than the site itself.
+- **The page's own scripts, ads and trackers run as usual**, just as they would if you opened the same page in your system browser. We can neither see nor block them, and we make no promises about them.
+- **Furigana is produced on your device.** The text on the page is not sent anywhere in order to annotate it.
+- **The app keeps no browsing history and has no bookmarks.** Back and forward within a page are handled by the web view component itself; its cookies and cache live in that component's own storage on this device, with no path to your cards, images or recognized text.
+- **This feature is sealed off from your cards, source images and recognition results.** The browser cannot reach them, and they do not change because of what you browsed.
+
+In one sentence: **the browser itself sends none of your in-app data anywhere; but it lets you go to any site, and the site you go to knows you were there.**
 
 ## 4. Diagnostic data collected by a third-party SDK
 
