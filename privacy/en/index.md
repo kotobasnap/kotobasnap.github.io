@@ -8,7 +8,7 @@ description: How Kotoba Snap handles your information.
 <p class="langswitch"><a href="/privacy/">简体中文</a></p>
 
 **Effective date: 2026-07-28**
-**Last updated: 2026-12-04**
+**Last updated: 2026-12-06**
 
 Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph or pick an image, the app recognizes the Japanese text in it, and helps you turn unfamiliar words into flashcards with a review schedule.
 
@@ -32,12 +32,15 @@ That is not the same as "nothing ever leaves your device". The paths that do are
 All of the following is stored in the app's **private storage area on your device**:
 
 - **A copy of your source images.** Images you photograph or select are copied into the app's private directory so you can later see where a flashcard came from. This copy is **not in your system photo library** and is not accessible to other apps.
+- **The text of each source**: the text recognized in an image, and **text you pasted in**. It is kept so you can open a source again and re-read it, and so a card can be traced back to the sentence it came from.
 - **Flashcard data**: written form, reading, part of speech, meanings, your own notes, JLPT level, and the link to the source image.
 - **Review history**: when you reviewed a card and how you rated it.
 - **App settings** and usage counters.
 - **A dictionary index** built locally from the dictionary data bundled with the app. It contains none of your input.
 
 You can cap how much space source images may use, or clear all source images at once, from Settings. Deleting a flashcard also deletes its review history.
+
+Source text is a separate matter, and we state it plainly rather than imply otherwise: **this version provides no way to delete one source's text from inside the app**, and clearing source images does not remove it. Uninstalling the app removes it with everything else (section 7).
 
 ### Operating-system backup and moving to a new phone
 
@@ -47,7 +50,7 @@ However, **your phone's own operating-system backup may back up and restore some
 
 | | iPhone (iCloud Backup) | Android (Google Auto Backup) |
 |---|---|---|
-| Flashcards, review history, settings | Included in system backup by default | Included in system backup by default |
+| Flashcards, review history, source text, settings | Included in system backup by default | Included in system backup by default |
 | Source image copies | **Explicitly excluded** from backup | **Explicitly excluded** from backup |
 
 "Included by default" describes the platform's default behaviour. Whether a backup actually exists, and whether it can be restored, depends on whether you have system backup enabled and whether it completed successfully.
@@ -73,7 +76,7 @@ Japanese word segmentation, dictionary lookup, and review scheduling are likewis
 
 ### 3.1 Reference translation is also on-device, but its language pack is downloaded
 
-The app can show a sentence-by-sentence **reference translation** (Japanese → Simplified Chinese) of the recognized text. Translation also runs **locally on your device**:
+The app can show a sentence-by-sentence **reference translation** (Japanese → English or Simplified Chinese, whichever matches your interface language) of the recognized text. Translation also runs **locally on your device**:
 
 - On iOS 18 and later, via Apple's built-in system translation. The feature is not offered below iOS 18.
 - On Android, via Google ML Kit's on-device translation.
@@ -91,12 +94,14 @@ In one sentence: **by default, apart from downloading a language pack the first 
 | Feature | Needs network? |
 |---|---|
 | Taking a photo / picking from the library | **No** |
+| Pasting text in from the clipboard | **No** |
 | Text recognition (OCR) | **No** |
 | Furigana | **No** |
 | Dictionary lookup, candidates, glosses | **No** (the dictionary ships with the app) |
+| Grammar lookup (sentence patterns) | **No** (the grammar data ships with the app) |
 | Creating, editing, searching and organising cards | **No** |
 | Review and review scheduling | **No** |
-| Revisiting a source image and its recognized text | **No** |
+| Revisiting a source and its text (recognized or pasted) | **No** |
 | Backup export / import | **No** |
 | **Reference translation** — first use | **Yes**: downloads a language pack, once |
 | **Reference translation** — after the pack is downloaded | **No** |
@@ -177,6 +182,8 @@ Beyond the ML Kit diagnostic and usage metrics described above, the app contains
 | Camera | Used only when you choose "Take photo", to capture the image to be recognized |
 | Photos / Photo library | Used only when you choose "Import from library". The app receives only the single image you selected; it does not read your library as a whole |
 
+The app reads your **clipboard** only at the moment you tap Paste on the camera tab, and only to take the text you meant to paste. It never reads the clipboard in the background, and the text goes nowhere off the device — see section 2 for where it is stored. On iOS the system itself asks you to allow each paste; if you decline, the app receives nothing, and it cannot tell a refusal apart from an empty clipboard, so it does not claim to know which happened.
+
 The app requests no location, contacts, microphone, phone, or SMS permissions.
 
 On Android this app declares no permissions of its own. The app info page may show `INTERNET` and `ACCESS_NETWORK_STATE`; those come from the Google ML Kit components described in section 4.
@@ -192,7 +199,7 @@ Where images and flashcards are stored, and how operating-system backup treats t
 **We hold none of your content on any server of ours**, so your control over that content is entirely on your device:
 
 - **Access**: every flashcard and source image is viewable in the app.
-- **Deletion**: delete individual flashcards, clear all source images, or uninstall the app to remove all local data on that device.
+- **Deletion**: delete individual flashcards, clear all source images, or uninstall the app to remove all local data on that device. **The text of a source — recognized or pasted — cannot be deleted on its own in this version**; uninstalling removes it.
 - **Export**: not available in this version.
 
 Two things we cannot do on your behalf:
