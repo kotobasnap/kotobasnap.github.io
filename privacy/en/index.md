@@ -14,7 +14,6 @@ Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph o
 
 This policy explains how the app handles your information. **The app has no accounts — you do not register or sign in, and every feature works without doing so.**
 
-
 ## 1. What the developers never receive
 
 We (the developers of this app) **operate no server**, and therefore **never receive or store** any of the following:
