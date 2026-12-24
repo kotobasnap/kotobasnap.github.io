@@ -8,9 +8,9 @@ description: How Kotoba Snap handles your information.
 <p class="langswitch"><a href="/privacy/">简体中文</a></p>
 
 **Effective date: 2026-07-28**
-**Last updated: 2026-12-18**
+**Last updated: 2026-12-24**
 
-Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph or pick an image, the app recognizes the Japanese text in it, and helps you turn unfamiliar words into flashcards with a review schedule.
+Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph or pick an image, the app recognizes the Japanese text in it, and helps you turn unfamiliar words into flashcards you can review.
 
 This policy explains how the app handles your information. **The app has no accounts — you do not register or sign in, and every feature works without doing so.**
 
@@ -34,13 +34,14 @@ All of the following is stored in the app's **private storage area on your devic
 - **A copy of your source images.** Images you photograph or select are copied into the app's private directory so you can later see where a flashcard came from. This copy is **not in your system photo library** and is not accessible to other apps.
 - **The text of each source**: the text recognized in an image, and **text you pasted in**. It is kept so you can open a source again and re-read it, and so a card can be traced back to the sentence it came from.
 - **Flashcard data**: written form, reading, part of speech, meanings, your own notes, JLPT level, and the link to the source image.
-- **Review history**: when you reviewed a card and how you rated it.
+- **Review history**: when you reviewed a card, and whether you chose "Known" or "Unknown".
+- **AI translations** (only if you have turned on and used AI translation): the original sentence, its translation, and which provider and model produced it. They are kept so that seeing the same sentence again does not send it, or bill you, a second time. Sentences translated from a photo you never made a card from are kept too.
 - **App settings** and usage counters.
 - **A dictionary index** built locally from the dictionary data bundled with the app. It contains none of your input.
 
-You can cap how much space source images may use, or clear all source images at once, from Settings. Deleting a flashcard also deletes its review history.
+You can cap how much space source images may use, or clear all source images at once, from Settings. Deleting a flashcard also deletes its review history. Saved AI translations can be cleared all at once under Settings → AI translation; at most 5,000 sentences are kept, and the oldest go first.
 
-Source text is a separate matter, and we state it plainly rather than imply otherwise: **this version provides no way to delete one source's text from inside the app**, and clearing source images does not remove it. Uninstalling the app removes it with everything else (section 7).
+Source text is a separate matter, and we state it plainly rather than imply otherwise: **this version provides no way to delete one source's text from inside the app**, and clearing source images does not remove it. (Once every card made from a source is deleted, the source goes with them, along with the AI translations of its sentences.) Uninstalling the app removes it with everything else (section 7).
 
 ### Operating-system backup and moving to a new phone
 
@@ -57,7 +58,7 @@ However, **your phone's own operating-system backup may back up and restore some
 
 **Source image copies are explicitly excluded on both platforms**, to keep fewer copies of your photos in the cloud or in transit. On Android this exclusion applies to cloud backup, to direct device-to-device transfer when setting up a new phone, and to transfers to a non-Android device.
 
-So after moving to a new phone: **your flashcards and review history come back; the source images do not.** The "by source image" grouping still exists and still works — it simply shows a placeholder instead of the photo.
+So after moving to a new phone: **your flashcards and review history come back; the source images do not.** The groups under Source on the cards tab are still there and still work — their covers simply show text instead of the photo.
 
 These backups live in **your own Apple or Google account**, which we cannot access. Whether backup is on, and how to delete an existing backup, is governed by your system settings and Apple's or Google's policies.
 
@@ -72,9 +73,9 @@ Text recognition (OCR) runs **locally on your device**:
 
 **Your images and their recognized text are not sent to us, and are not sent to Google.** On the latter, Google states in the [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) that when you use ML Kit APIs, processing of the input data (images, video, text) fully happens on-device, and ML Kit does not send that data or the resulting outputs to Google servers. Apple's VisionKit is a built-in on-device system capability and likewise recognizes text locally.
 
-Dictionary lookup and review scheduling are likewise entirely local — the dictionary ships with the app and needs no network connection. **The default Japanese word segmentation is on-device too** (Kuromoji on Android, the system tokenizer on iOS).
+Dictionary lookup and review are likewise entirely local — the dictionary ships with the app and needs no network connection. **The default Japanese word segmentation is on-device too** (Kuromoji on Android, the system tokenizer on iOS).
 
-Segmentation has a second path, though: on the furigana screen you can press "Re-split with AI", and that one **does use the network** — it goes through section 3.3 (which you must turn on and give a key). Long-pressing a word there and choosing "AI analysis" does the same. Neither happens unless you press it.
+Segmentation has a second path, though: on the Reading tab you can press "AI split" (Re-split with AI), and that one **does use the network** — it goes through section 3.3 (which you must turn on and give a key). Long-pressing a word and choosing "AI analysis" does the same. Neither happens unless you press it.
 
 ### 3.1 Reference translation is also on-device, but its language pack is downloaded
 
@@ -102,9 +103,8 @@ In one sentence: **by default, apart from downloading a language pack the first 
 | Dictionary lookup, candidates, glosses | **No** (the dictionary ships with the app) |
 | Grammar lookup (sentence patterns) | **No** (the grammar data ships with the app) |
 | Creating, editing, searching and organising cards | **No** |
-| Review and review scheduling | **No** |
+| Review | **No** |
 | Revisiting a source and its text (recognized or pasted) | **No** |
-| Backup export / import | **No** |
 | **Reference translation** — first use | **Yes**: downloads a language pack, once |
 | **Reference translation** — after the pack is downloaded | **No** |
 | **AI translation** (off by default; you must turn it on and add your own key) | **Yes**: each translation sends the recognized text to the provider you chose |
@@ -116,14 +116,14 @@ In other words: **once the pack has been downloaded, and as long as you do not t
 
 ### 3.3 AI features (optional, off by default)
 
-These features are off by default. Turning them on takes two deliberate steps: switching it on in settings, and entering **an API key you obtained yourself from a provider**. Until you have done both, they have no entry point anywhere in the app and make no network requests of any kind.
+These features are off by default. Turning them on takes two deliberate steps: switching it on in settings and choosing a provider, then entering **an API key you obtained yourself from a provider**. While the switch is off, they have no entry point anywhere in the app other than that switch; until a key is entered, they make no network requests of any kind.
 
 Once it is on there are **three** entry points that use the network, and each one only fires when **you tap** it:
 
 | Entry point | Where it is | What is sent |
 |---|---|---|
-| **AI translation** | Recognition result / original text / translation screens | the recognized text |
-| **Re-split with AI** | the "AI split" button in the furigana screen's title bar | that passage of text |
+| **AI translation** | the Translation tab, on the recognition result and on a text you open again from the camera or cards tab | the recognized text |
+| **Re-split with AI** | the same two places, "AI split" at the top right of the Reading tab | the text of that page |
 | **AI analysis** | the menu you get by long-pressing a word | that word, **and the sentence it appears in** |
 
 All three share one switch and one key. Everything below holds for all three:
@@ -131,6 +131,7 @@ All three share one switch and one key. Everything below holds for all three:
 - **Only text is sent.** Nothing goes automatically; it goes only when you ask.
 - **The source image is never sent.** Not at any point, by any of the three.
 - **The key is kept only in this device's secure storage** (iOS Keychain / Android Keystore). It is not included in backups and does not move to a new phone — after switching devices you will need to enter it again. The app never sends the key to us (we have no server), and never writes it to logs, crash reports, or export files.
+- **Translations are kept on this device** and shown again without being sent a second time (since version 1.6.0; earlier versions dropped them when the app closed). Results of "Re-split with AI" and "AI analysis" are not kept. Section 2 says how to clear them.
 - **Usage is billed to your own account with that provider.** We do not handle, take a share of, or see your usage.
 
 **Whichever provider you choose is where your text goes, under that provider's own terms.** The providers currently available, and what matters about each:
@@ -149,7 +150,7 @@ One more thing needs stating separately because it is not tied to any feature: t
 
 ### 3.4 Opening a web page inside the app
 
-The camera tab has an "open a web page" entry: you type an address, the app opens that page inside itself, adds furigana to the Japanese on it, and can take the text on the page — what is on screen, the whole page, or just what you selected — into the recognition result screen to look words up and make cards from them.
+The camera tab has a "Web" button at the bottom: you type an address, the app opens that page inside itself, adds furigana to the Japanese on it, and can take the text on the page — what is on screen, the whole page, or just what you selected — into the recognition result screen to look words up and make cards from them.
 
 - **This is real browsing.** The site you open receives your request exactly as it would from any browser — including your IP address, and whatever cookies it sets. That is not something this app adds; it is what opening a web page is.
 - **Nothing reaches us.** We have no server. The addresses you visit are not sent to us, and not to anyone other than the site itself.
@@ -193,7 +194,7 @@ Beyond the ML Kit diagnostic and usage metrics described above, the app contains
 | Permission | Why |
 |---|---|
 | Camera | Used only when you choose "Take photo", to capture the image to be recognized |
-| Photos / Photo library | Used only when you choose "Import from library". The app receives only the single image you selected; it does not read your library as a whole |
+| Photos / Photo library | Used only when you tap "Photos". The app receives only the single image you selected; it does not read your library as a whole |
 
 The app reads your **clipboard** only at the moment you tap Paste on the camera tab, and only to take the text you meant to paste. It never reads the clipboard in the background, and the text goes nowhere off the device — see section 2 for where it is stored. On iOS the system itself asks you to allow each paste; if you decline, the app receives nothing, and it cannot tell a refusal apart from an empty clipboard, so it does not claim to know which happened.
 
@@ -212,7 +213,7 @@ Where images and flashcards are stored, and how operating-system backup treats t
 **We hold none of your content on any server of ours**, so your control over that content is entirely on your device:
 
 - **Access**: every flashcard and source image is viewable in the app.
-- **Deletion**: delete individual flashcards, clear all source images, or uninstall the app to remove all local data on that device. **The text of a source — recognized or pasted — cannot be deleted on its own in this version**; uninstalling removes it.
+- **Deletion**: delete individual flashcards, clear all source images, clear saved AI translations, or uninstall the app to remove all local data on that device. **The text of a source — recognized or pasted — cannot be deleted on its own in this version**; uninstalling removes it.
 - **Export**: not available in this version.
 
 Two things we cannot do on your behalf:
