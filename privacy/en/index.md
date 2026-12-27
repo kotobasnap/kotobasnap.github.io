@@ -23,7 +23,7 @@ We (the developers of this app) **operate no server**, and therefore **never rec
 - The flashcards, notes, and review history you create
 - Your name, email address, phone number, location, or any account information
 
-**Unless you have turned the AI features on yourself**, the app's own code never transmits any of it anywhere. Once they are on, each time you tap AI translation, "Re-split with AI" or "AI analysis", the text that goes with it is sent to **the provider you chose** — not through us, and not visible to us (section 3.3).
+**Unless you have turned the AI features on yourself**, the app's own code never transmits any of it anywhere. Once they are on, each time you tap AI translation, "Re-split with AI" or "AI analysis", the text that goes with it is sent to **the provider you chose**. When you tap "AI scan", **that one photo** is sent to that provider. None of this goes through us, and none of it is visible to us (section 3.3).
 
 That is not the same as "nothing ever leaves your device". The paths that do are: **your phone's own operating-system backup** (section 2), **diagnostic data sent by the Google ML Kit SDK this app integrates** (section 4), **the AI features if you turn them on** (section 3.3), and **the request a site receives when you open a web page inside the app** (section 3.4). Please read all of them.
 
