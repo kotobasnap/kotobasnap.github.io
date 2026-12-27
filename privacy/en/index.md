@@ -8,7 +8,7 @@ description: How Kotoba Snap handles your information.
 <p class="langswitch"><a href="/privacy/">简体中文</a></p>
 
 **Effective date: 2026-07-28**
-**Last updated: 2026-12-24**
+**Last updated: 2026-12-26**
 
 Kotoba Snap ("the app") is a Japanese vocabulary learning tool: you photograph or pick an image, the app recognizes the Japanese text in it, and helps you turn unfamiliar words into flashcards you can review.
 
@@ -32,14 +32,14 @@ That is not the same as "nothing ever leaves your device". The paths that do are
 All of the following is stored in the app's **private storage area on your device**:
 
 - **A copy of your source images.** Images you photograph or select are copied into the app's private directory so you can later see where a flashcard came from. This copy is **not in your system photo library** and is not accessible to other apps.
-- **The text of each source**: the text recognized in an image, and **text you pasted in**. It is kept so you can open a source again and re-read it, and so a card can be traced back to the sentence it came from.
+- **The text of each source**: the text recognized in an image, and **text you pasted in**. It is kept so you can open a source again and re-read it, and so a card can be traced back to the sentence it came from. If you used "AI scan" or "Re-split with AI", the words the AI split the text into are kept with the photo's text.
 - **Flashcard data**: written form, reading, part of speech, meanings, your own notes, JLPT level, and the link to the source image.
 - **Review history**: when you reviewed a card, and whether you chose "Known" or "Unknown".
 - **AI translations** (only if you have turned on and used AI translation): the original sentence, its translation, and which provider and model produced it. They are kept so that seeing the same sentence again does not send it, or bill you, a second time. Sentences translated from a photo you never made a card from are kept too.
 - **App settings** and usage counters.
 - **A dictionary index** built locally from the dictionary data bundled with the app. It contains none of your input.
 
-You can cap how much space source images may use, or clear all source images at once, from Settings. Deleting a flashcard also deletes its review history. Saved AI translations can be cleared all at once under Settings → AI translation; at most 5,000 sentences are kept, and the oldest go first.
+You can cap how much space source images may use, or clear all source images at once, from Settings. Deleting a flashcard also deletes its review history. Saved AI translations can be cleared all at once under Settings → AI features; at most 5,000 sentences are kept, and the oldest go first.
 
 Source text is a separate matter, and we state it plainly rather than imply otherwise: **this version provides no way to delete one source's text from inside the app**, and clearing source images does not remove it. (Once every card made from a source is deleted, the source goes with them, along with the AI translations of its sentences.) Uninstalling the app removes it with everything else (section 7).
 
@@ -71,7 +71,7 @@ Text recognition (OCR) runs **locally on your device**:
 - On Android, via Google ML Kit's on-device text recognition.
 - On iOS, primarily via Apple's VisionKit, with Google ML Kit as a fallback.
 
-**Your images and their recognized text are not sent to us, and are not sent to Google.** On the latter, Google states in the [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) that when you use ML Kit APIs, processing of the input data (images, video, text) fully happens on-device, and ML Kit does not send that data or the resulting outputs to Google servers. Apple's VisionKit is a built-in on-device system capability and likewise recognizes text locally.
+**When a photo is recognized on your phone, neither the image nor its text is sent to us, or to Google.** ("AI scan" is a different thing: it sends the photo to the provider you chose — see 3.3.) On the latter, Google states in the [ML Kit Terms of Service](https://developers.google.com/ml-kit/terms) that when you use ML Kit APIs, processing of the input data (images, video, text) fully happens on-device, and ML Kit does not send that data or the resulting outputs to Google servers. Apple's VisionKit is a built-in on-device system capability and likewise recognizes text locally.
 
 Dictionary lookup and review are likewise entirely local — the dictionary ships with the app and needs no network connection. **The default Japanese word segmentation is on-device too** (Kuromoji on Android, the system tokenizer on iOS).
 
@@ -92,13 +92,13 @@ On Android that download is performed by Google's ML Kit; on iOS it is performed
 
 ### 3.2 What needs the network, and what does not
 
-In one sentence: **by default, apart from downloading a language pack the first time you use Reference Translation, nothing in this app needs a network connection.** The exceptions all start with you: turning on the **AI features** and entering your own API key (off by default, section 3.3 — AI translation, re-splitting with AI, and AI analysis), and opening a web page inside the app (section 3.4).
+In one sentence: **by default, apart from downloading a language pack the first time you use Reference Translation, nothing in this app needs a network connection.** The exceptions all start with you: turning on the **AI features** and entering your own API key (off by default, section 3.3 — AI scan, AI translation, re-splitting with AI, and AI analysis), and opening a web page inside the app (section 3.4).
 
 | Feature | Needs network? |
 |---|---|
 | Taking a photo / picking from the library | **No** |
 | Pasting text in from the clipboard | **No** |
-| Text recognition (OCR) | **No** |
+| Text recognition ("Scan on phone") | **No** |
 | Furigana | **No** |
 | Dictionary lookup, candidates, glosses | **No** (the dictionary ships with the app) |
 | Grammar lookup (sentence patterns) | **No** (the grammar data ships with the app) |
@@ -107,7 +107,8 @@ In one sentence: **by default, apart from downloading a language pack the first 
 | Revisiting a source and its text (recognized or pasted) | **No** |
 | **Reference translation** — first use | **Yes**: downloads a language pack, once |
 | **Reference translation** — after the pack is downloaded | **No** |
-| **AI translation** (off by default; you must turn it on and add your own key) | **Yes**: each translation sends the recognized text to the provider you chose |
+| **AI scan** (off by default; you must turn it on and add your own key) | **Yes**: sends that one photo to the provider you chose |
+| **AI translation** (same switch, off by default) | **Yes**: each translation sends the recognized text to the provider you chose |
 | **Re-split with AI** (same switch, off by default) | **Yes**: sends that passage of text to the provider you chose |
 | **AI analysis** (same switch, off by default) | **Yes**: sends the word **together with the sentence it appears in** to the provider you chose |
 | **Opening a web page inside the app** (only when you type an address) | **Yes**: it requests the page from the site you asked for, like any browser |
@@ -116,33 +117,35 @@ In other words: **once the pack has been downloaded, and as long as you do not t
 
 ### 3.3 AI features (optional, off by default)
 
-These features are off by default. Turning them on takes two deliberate steps: switching it on in settings and choosing a provider, then entering **an API key you obtained yourself from a provider**. While the switch is off, they have no entry point anywhere in the app other than that switch; until a key is entered, they make no network requests of any kind.
+These features are off by default. Turning them on takes two deliberate steps: switching it on in settings and choosing a provider, then entering **an API key you obtained yourself from a provider**. Since version 1.6.0, if you have not set them up yet, the page where you check a photo, the recognition result and the page shown when the phone found no text also have an "AI scan" (or "AI rescan") button: at that point it opens the setup and **sends no photo**. Other than that, while the switch is off these features have no entry point in the app. Until a key is entered, they make no network requests of any kind; when you enter one during setup and tap "Check and continue", the app sends the provider one fixed sample sentence to confirm the key works, which contains nothing of yours.
 
-Once it is on there are **three** entry points that use the network, and each one only fires when **you tap** it:
+Once it is on there are **four** entry points that use the network, and each one only fires when **you tap** it:
 
 | Entry point | Where it is | What is sent |
 |---|---|---|
+| **AI scan** (since version 1.6.0) | the page where you check a photo; "AI rescan" on the recognition result; the page shown when the phone found no text | **that one photo**, as you cropped it |
 | **AI translation** | the Translation tab, on the recognition result and on a text you open again from the camera or cards tab | the recognized text |
 | **Re-split with AI** | the same two places, "AI split" at the top right of the Reading tab | the text of that page |
 | **AI analysis** | the menu you get by long-pressing a word | that word, **and the sentence it appears in** |
 
-All three share one switch and one key. Everything below holds for all three:
+All four share one switch and one key. Everything below holds for all four:
 
-- **Only text is sent.** Nothing goes automatically; it goes only when you ask.
-- **The source image is never sent.** Not at any point, by any of the three.
+- **Nothing goes automatically.** It goes only when you tap. After a failure nothing is sent again by itself; sending again takes another tap.
+- **A photo is sent only when you tap "AI scan" or "AI rescan", and only that one photo.** What is sent is a newly made copy of the cropped picture, without attached details such as where or when it was taken or the camera model. Faces, names and addresses visible in the picture do go with it; you can crop them out first. The other three entry points send text only. If you do not want this, turn off "Scan photos with AI" under Settings → AI features and the button is gone.
+- **You can cancel after sending**, but the provider may already have the photo and may still bill for it.
 - **The key is kept only in this device's secure storage** (iOS Keychain / Android Keystore). It is not included in backups and does not move to a new phone — after switching devices you will need to enter it again. The app never sends the key to us (we have no server), and never writes it to logs, crash reports, or export files.
-- **Translations are kept on this device** and shown again without being sent a second time (since version 1.6.0; earlier versions dropped them when the app closed). Results of "Re-split with AI" and "AI analysis" are not kept. Section 2 says how to clear them.
+- **Translations are kept on this device** and shown again without being sent a second time (since version 1.6.0; earlier versions dropped them when the app closed). The text and words from "AI scan" are kept once you save a card from that photo, just like text recognized on the phone; results of "AI analysis" are not kept. Section 2 says how to clear them.
 - **Usage is billed to your own account with that provider.** We do not handle, take a share of, or see your usage.
 
-**Whichever provider you choose is where your text goes, under that provider's own terms.** The providers currently available, and what matters about each:
+**Whichever provider you choose is where your text and photos go, under that provider's own terms.** The providers currently available, and what matters about each:
 
 | Provider | What matters |
 |---|---|
 | Claude (Anthropic) | Its commercial terms state that customer content is not used to train models |
 | ChatGPT (OpenAI) | API data is not used for training by default; abuse-monitoring logs are retained for up to 30 days |
-| DeepSeek | **Data is processed and stored in mainland China, and this provider uses submitted content for model training by default** — turning that off is something you do on their own site |
+| DeepSeek | **Data is processed and stored in mainland China, and this provider uses submitted content, photos included, for model training by default** — turning that off is something you do on their own site |
 
-The app shows an explanation and asks for your agreement before the first time it sends text to a given provider, and **asks again if you switch providers**, because who receives your text has changed.
+The app shows an explanation and asks for your agreement before the first time it sends text to a given provider, and **asks separately about photos**: agreeing to one is not agreeing to the other. It **asks again if you switch providers**, because who receives your content has changed.
 
 We make no representations about how these providers handle your data — that is a relationship between you and them. The table reflects each provider's published terms as of 2026-08-08; where it differs from a provider's current terms, theirs govern.
 
